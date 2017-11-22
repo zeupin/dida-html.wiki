@@ -68,5 +68,5 @@ echo $form->build();
 
 看到没有，前端再复杂的各种wrapper，用这种方式都能轻松应对！
 
-逻辑上，form还是认input1和input2为自己的子节点。即，$form->children = [$input1, $input2]。之所以能生成这种效果，关键在input1和input2上。input1执行wrap后，input1此时已经是 `div{input}`了。
+逻辑上，form还是认input1和input2为自己的子节点。即，`$form->children = [$input1, $input2]`。之所以能生成这种效果，关键在input1和input2上。input1执行wrap后，input1此时已经是 `div{input}`了。
 
