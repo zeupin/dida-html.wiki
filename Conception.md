@@ -32,12 +32,10 @@
 一个`Form`中有两个`input type="text"`表单域。那么，我们只要用：
 
 ```php
-$input1 = new ActiveElement('input', 'type="text"');
-$input1->setID('id1')->setName('name1');
-$input2 = new ActiveElement('input', 'type="text"');
-$input2->setID('id2')->setName('name2');
+$input1 = ActiveElement::make('input', 'type="text"')->setID('id1')->setName('name1');
+$input2 = ActiveElement::make('input', 'type="text"')->setID('id2')->setName('name2');
 
-$form = new ActiveElement('form');
+$form = ActiveElement::make('form');
 
 $form->addChild($input1);  // 建立关联关系
 $form->addChild($input2);  // 建立关联关系
@@ -55,15 +53,16 @@ echo $form->build();
 //
 ////////////////////////////////////////////////////////////////////////////
 
-$input1->wrap("div")->setClass("class1 class2");  // 我们把input1也加个wrapper
-$input2->wrap("div")->setClass("class3 class4");  // 我们把input2也加个wrapper
+$input1->wrap("div")->setClass("class1 class2");  // 我们把input1加个wrapper
+$input2->wrap("div")->setClass("class3 class4");  // 我们把input2加个wrapper
 
 echo PHP_EOL;
-echo $form->build();
+echo $form->build();  // form什么都不改，直接build
 // <form>
 //   <div class="class1 class2"><input type="text" id="id1" name="name1"></div>
 //   <div class="class3 class4"><input type="text" id="id2" name="name2"></div>
 // </form>
+// 看，是不是感觉很拽？
 ```
 
 看到没有，前端再复杂的各种wrapper，用这种方式都能轻松应对！
